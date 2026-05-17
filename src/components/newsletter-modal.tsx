@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import "../styles/newsletter-modal.css";
 
 export interface SuccessModalProps {
   /** Código de cupón devuelto por el API (`coupon_text`). Es el único dato dinámico. */

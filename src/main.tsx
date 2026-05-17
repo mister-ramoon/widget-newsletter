@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { NewsletterForm } from "./components/newsletter-form";
+import "./styles/newsletter-form.css";
+import "./styles/newsletter-modal.css";
 import "./styles/main.css";
 
 createRoot(document.getElementById("root")!).render(

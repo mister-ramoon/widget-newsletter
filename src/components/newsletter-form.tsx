@@ -4,13 +4,14 @@ import {
   type NewsletterApiConfig,
 } from "../services/newsletter-api";
 import { SuccessModal } from "./newsletter-modal";
-import "../styles/newsletter-form.css";
 
 export interface NewsletterFormProps {
   /** Endpoint + API key del servicio. Inyectable para que el widget sea distribuible. */
   config: NewsletterApiConfig;
   /** Título mostrado sobre el formulario. */
   title?: string;
+  /** Nombre de tema; se refleja como `data-theme` para personalización vía CSS. */
+  theme?: string;
   /** Callback opcional tras una suscripción exitosa. */
   onSubscribed?: (email: string) => void;
 }
@@ -47,6 +48,7 @@ function MailIcon({ className }: { className?: string }) {
 export function NewsletterForm({
   config,
   title = DEFAULT_TITLE,
+  theme,
   onSubscribed,
 }: NewsletterFormProps) {
   const [email, setEmail] = useState("");
@@ -109,7 +111,11 @@ export function NewsletterForm({
   }
 
   return (
-    <section className="nl-widget" aria-label="Suscripción al Newsletter">
+    <section
+      className="nl-widget"
+      data-theme={theme}
+      aria-label="Suscripción al Newsletter"
+    >
       <h2 className="nl-title">{title}</h2>
 
       <form

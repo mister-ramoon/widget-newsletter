@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo · Newsletter Widget</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      newsletter-widget {
+        width: 100%;
+        max-width: 760px;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Integración en HTML plano: incrustar el <script> del bundle y usar el
+      custom element. Funciona idéntico en WordPress, Laravel Blade o Astro:
+      todos terminan emitiendo este mismo HTML.
+
+      NOTA CORS: en producción, neubox.com debe permitir el origen del sitio
+      anfitrión. En desarrollo local se usa el proxy de Vite (vite.config.ts).
+
+      Construir el bundle con:  npm run build:widget
+    -->
+    <newsletter-widget
+      api-url="https://neubox.com/newsletter"
+      api-key="6f897086c76602ede819e109eeeb0ff43f4b42212a80b4d48d3bf1fe6d6d8b40"
+      source="demo-html-plano"
+      heading="Suscríbete a nuestro Newsletter"
+    ></newsletter-widget>
+
+    <script src="../dist-widget/newsletter-widget.js"></script>
+  </body>
+</html>

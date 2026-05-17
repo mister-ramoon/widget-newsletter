@@ -14,6 +14,8 @@ export interface NewsletterApiConfig {
   apiKey: string;
   /** Timeout de la petición en ms. Por defecto 10s. */
   timeoutMs?: number;
+  /** Origen del tráfico: sitio que incrusta el widget. Se envía al backend para atribución. */
+  source?: string;
 }
 
 /** Forma cruda de la respuesta del backend. */
@@ -52,7 +54,7 @@ export async function subscribeToNewsletter(
   email: string,
   config: NewsletterApiConfig,
 ): Promise<SubscribeResult> {
-  const { endpoint, apiKey, timeoutMs = DEFAULT_TIMEOUT_MS } = config;
+  const { endpoint, apiKey, source, timeoutMs = DEFAULT_TIMEOUT_MS } = config;
 
   // `URLSearchParams` codifica el body como application/x-www-form-urlencoded
   // (correo%40mail.com, etc.) sin armar el string a mano.
@@ -61,6 +63,8 @@ export async function subscribeToNewsletter(
     checkbox_accept: "on",
     checkbox_accept_mb: "on",
   });
+  // Atribución de origen: el backend puede registrar desde qué sitio llegó la alta.
+  if (source) body.set("source", source);
 
   // AbortController para no dejar la promesa colgada si el backend no responde.
   const controller = new AbortController();
