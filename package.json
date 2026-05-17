@@ -1,8 +1,26 @@
 {
   "name": "widget-newsletter",
-  "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Widget de suscripción a newsletter distribuible: Web Component embebible en cualquier sitio web.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mister-ramoon/widget-newsletter.git"
+  },
+  "keywords": [
+    "newsletter",
+    "widget",
+    "web-component",
+    "custom-element",
+    "shadow-dom"
+  ],
+  "main": "dist-widget/newsletter-widget.js",
+  "unpkg": "dist-widget/newsletter-widget.js",
+  "jsdelivr": "dist-widget/newsletter-widget.js",
+  "files": [
+    "dist-widget"
+  ],
   "engines": {
     "node": ">=20.19"
   },
@@ -10,6 +28,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:widget": "tsc -b && vite build --config vite.widget.config.ts",
+    "prepublishOnly": "npm run build:widget",
     "lint": "eslint .",
     "preview": "vite preview"
   },

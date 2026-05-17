@@ -10,8 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-dist-widget
 *.local
+
+# dist-widget/ NO se ignora: el bundle se versiona en git para que jsDelivr
+# lo sirva por tag (cdn.jsdelivr.net/gh/...).
 
 # Editor directories and files
 .vscode/*
