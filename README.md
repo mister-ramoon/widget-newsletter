@@ -374,10 +374,6 @@ reenvía `/api/newsletter` al endpoint real desde el servidor.
 - **Probar el componente React:** abre `http://localhost:5173/` — la página
   demo (`src/main.tsx`).
 
-`examples/index.html` es la **referencia de integración para producción**: usa
-el bundle compilado y la URL absoluta del API. No funciona abierto en local
-(CORS); sí en un entorno donde el endpoint autorice el dominio.
-
 ### Scripts
 
 | Script | Descripción |
@@ -404,8 +400,6 @@ src/
     main.css                Estilos de la página demo
   main.tsx                  Entry point de la demo (React directo)
   widget.tsx                Entry point distribuible (Custom Element)
-examples/
-  index.html                Referencia de integración para producción
 widget.html                 Harness de prueba local del widget
 vite.config.ts              Config de la demo (incluye proxy de dev)
 vite.widget.config.ts       Config del build de librería (bundle IIFE)
