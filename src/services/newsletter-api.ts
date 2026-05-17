@@ -89,21 +89,35 @@ export async function subscribeToNewsletter(
     clearTimeout(timeoutId);
   }
 
-  let data: NewsletterApiResponse;
+  let data: unknown;
   try {
-    data = (await response.json()) as NewsletterApiResponse;
+    data = await response.json();
   } catch {
     // Respuesta no-JSON (ej. error 500 con HTML).
     return { status: "network", message: GENERIC_NETWORK_MESSAGE };
   }
 
-  if (data.error) {
-    return { status: "error", message: data.message };
+  // El contrato del API es `{ error: boolean, message: string }`. Si la
+  // respuesta no lo cumple, la tratamos como fallo en vez de asumir éxito.
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    typeof (data as NewsletterApiResponse).error !== "boolean"
+  ) {
+    return { status: "network", message: GENERIC_NETWORK_MESSAGE };
+  }
+  const result = data as NewsletterApiResponse;
+
+  if (result.error) {
+    return {
+      status: "error",
+      message: result.message || "No se pudo completar la suscripción.",
+    };
   }
 
   return {
     status: "success",
-    message: data.message,
-    coupon: data.coupon_text ?? "",
+    message: result.message ?? "",
+    coupon: result.coupon_text ?? "",
   };
 }

@@ -77,17 +77,50 @@ function DiscountBadge() {
  * sin depender de su posición en el DOM — compatible con un Shadow DOM.
  */
 export function SuccessModal({ coupon, onClose }: SuccessModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const acceptButtonRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
 
-  // Foco inicial al botón primario + cierre con Escape.
   useEffect(() => {
     acceptButtonRef.current?.focus();
+
+    // Bloquea el scroll del fondo mientras el modal está abierto.
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      // Focus trap: el tabulador no abandona el modal (accesibilidad).
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        "button, [href], input, [tabindex]:not([tabindex='-1'])",
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      // En Shadow DOM el foco real vive en el shadow root, no en `document`.
+      const rootNode = dialogRef.current.getRootNode() as Document | ShadowRoot;
+      const focused = rootNode.activeElement;
+
+      if (event.shiftKey && focused === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && focused === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
+
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [onClose]);
 
   // El estado "copiado" se revierte solo tras unos segundos.
@@ -109,6 +142,7 @@ export function SuccessModal({ coupon, onClose }: SuccessModalProps) {
   return (
     <div className="nl-modal-overlay" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="nl-modal"
         role="dialog"
         aria-modal="true"

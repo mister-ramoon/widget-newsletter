@@ -21,9 +21,10 @@ import modalCss from "./styles/newsletter-modal.css?inline";
 
 const TAG_NAME = "newsletter-widget";
 
-// `:host` da comportamiento de bloque al elemento; el resto del CSS queda
-// encapsulado dentro del Shadow DOM.
-const WIDGET_STYLES = `:host{display:block;}\n${formCss}\n${modalCss}`;
+// `:host` aísla el widget: `all:initial` corta la herencia de propiedades del
+// sitio anfitrión (color, line-height, letter-spacing...) que sí atraviesan el
+// Shadow DOM; `display:block` da comportamiento de bloque al custom element.
+const WIDGET_STYLES = `:host{all:initial;display:block;}\n${formCss}\n${modalCss}`;
 
 class NewsletterWidget extends HTMLElement {
   private root: Root | null = null;
@@ -41,16 +42,32 @@ class NewsletterWidget extends HTMLElement {
     const mountPoint = document.createElement("div");
     shadow.appendChild(mountPoint);
 
+    const apiUrl = this.getAttribute("api-url") ?? "";
+    const apiKey = this.getAttribute("api-key") ?? "";
+    const source = this.getAttribute("source") ?? undefined;
+    if (!apiUrl || !apiKey) {
+      console.warn(
+        "[newsletter-widget] Faltan los atributos requeridos `api-url` y/o `api-key`.",
+      );
+    }
+
     this.root = createRoot(mountPoint);
     this.root.render(
       <NewsletterForm
-        config={{
-          endpoint: this.getAttribute("api-url") ?? "",
-          apiKey: this.getAttribute("api-key") ?? "",
-          source: this.getAttribute("source") ?? undefined,
-        }}
+        config={{ endpoint: apiUrl, apiKey, source }}
         title={this.getAttribute("heading") ?? undefined}
         theme={this.getAttribute("theme") ?? undefined}
+        onSubscribed={(email) => {
+          // Notifica el alta al sitio anfitrión (analítica, GTM, pixels...).
+          // `composed: true` permite que el evento cruce el Shadow DOM.
+          this.dispatchEvent(
+            new CustomEvent("newsletter:subscribed", {
+              detail: { email, source },
+              bubbles: true,
+              composed: true,
+            }),
+          );
+        }}
       />,
     );
   }
