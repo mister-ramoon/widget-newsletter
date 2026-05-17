@@ -1,0 +1,162 @@
+/*
+ * Estilos del widget de Newsletter.
+ * Todas las clases llevan el prefijo `nl-` para evitar colisiones con el
+ * CSS del sitio anfitrión. Los colores son variables sobre `.nl-widget`,
+ * de modo que un integrador puede re-tematizar el widget sin tocar este archivo.
+ */
+.nl-widget {
+  --nl-bg: #2f3d4e;
+  --nl-surface: #ffffff;
+  --nl-icon: #f5a623;
+  --nl-primary: #3a93d4;
+  --nl-primary-hover: #2f7fb8;
+  --nl-disabled: #c8cbce;
+  --nl-error: #ec5d5d;
+  --nl-text-light: #ffffff;
+  --nl-text-dark: #2f3d4e;
+
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  background: var(--nl-bg);
+  padding: 36px 28px;
+  width: 100%;
+  text-align: center;
+}
+
+.nl-widget *,
+.nl-widget *::before,
+.nl-widget *::after {
+  box-sizing: border-box;
+}
+
+.nl-title {
+  margin: 0 0 24px;
+  color: var(--nl-text-light);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.nl-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* --- Fila de entrada (estado idle / submitting) --- */
+.nl-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  background: var(--nl-surface);
+  border-radius: 12px;
+  padding: 7px 7px 7px 22px;
+}
+
+.nl-pill__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--nl-icon);
+}
+
+.nl-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--nl-text-dark);
+  padding: 12px 4px;
+}
+
+.nl-input::placeholder {
+  color: #9aa0a6;
+}
+
+.nl-button {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 34px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--nl-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.nl-button:not(:disabled):hover {
+  background: var(--nl-primary-hover);
+}
+
+.nl-button:disabled {
+  background: var(--nl-disabled);
+  cursor: not-allowed;
+}
+
+/* --- Alerta de error (reemplaza la fila de entrada) --- */
+.nl-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  background: var(--nl-error);
+  border-radius: 12px;
+  padding: 18px 26px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nl-alert__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.nl-alert__text {
+  flex: 1;
+}
+
+/* --- Consentimiento --- */
+.nl-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 560px;
+  color: var(--nl-text-light);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+}
+
+.nl-checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--nl-icon);
+  cursor: pointer;
+}
+
+/* --- Responsive: en pantallas estrechas el botón pasa debajo del input --- */
+@media (max-width: 520px) {
+  .nl-pill {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .nl-button {
+    width: 100%;
+  }
+}
