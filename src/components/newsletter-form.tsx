@@ -3,6 +3,7 @@ import {
   subscribeToNewsletter,
   type NewsletterApiConfig,
 } from "../services/newsletter-api";
+import { SuccessModal } from "./newsletter-modal";
 import "../styles/newsletter-form.css";
 
 export interface NewsletterFormProps {
@@ -52,6 +53,7 @@ export function NewsletterForm({
   const [accepted, setAccepted] = useState(false);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [message, setMessage] = useState("");
+  const [coupon, setCoupon] = useState("");
 
   // La alerta de error se auto-oculta y devuelve el control al formulario,
   // conservando el correo para que el usuario pueda corregirlo y reintentar.
@@ -89,7 +91,7 @@ export function NewsletterForm({
 
     // 3) Resolución de los tres escenarios posibles.
     if (result.status === "success") {
-      setMessage(result.message);
+      setCoupon(result.coupon);
       setStatus("success");
       onSubscribed?.(trimmedEmail);
     } else {
@@ -103,6 +105,7 @@ export function NewsletterForm({
     setEmail("");
     setAccepted(false);
     setMessage("");
+    setCoupon("");
   }
 
   return (
@@ -155,6 +158,10 @@ export function NewsletterForm({
           <span>{CONSENT_TEXT}</span>
         </label>
       </form>
+
+      {status === "success" && (
+        <SuccessModal coupon={coupon} onClose={handleModalClose} />
+      )}
     </section>
   );
 }

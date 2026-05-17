@@ -20,6 +20,8 @@ export interface NewsletterApiConfig {
 interface NewsletterApiResponse {
   error: boolean;
   message: string;
+  /** Cupón de descuento. Presente solo en respuestas de éxito. */
+  coupon_text?: string;
 }
 
 /**
@@ -31,7 +33,7 @@ interface NewsletterApiResponse {
  * - `network`: la petición no llegó o no se pudo parsear -> mensaje genérico de reintento.
  */
 export type SubscribeResult =
-  | { status: "success"; message: string }
+  | { status: "success"; message: string; coupon: string }
   | { status: "error"; message: string }
   | { status: "network"; message: string };
 
@@ -95,5 +97,9 @@ export async function subscribeToNewsletter(
     return { status: "error", message: data.message };
   }
 
-  return { status: "success", message: data.message };
+  return {
+    status: "success",
+    message: data.message,
+    coupon: data.coupon_text ?? "",
+  };
 }
